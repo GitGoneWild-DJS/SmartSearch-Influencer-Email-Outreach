@@ -3,13 +3,24 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_login import UserMixin
 from flask_bcrypt import Bcrypt
 from flask_cors import CORS
+from dotenv import load_dotenv
+import os
+import secrets
 
+# Load environment variables from .env file
+load_dotenv()
 
 app = Flask(__name__, template_folder='templates')
 CORS(app)
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///login-database.db'
-app.config['SECRET_KEY'] = 'SOME KEY'
+# Security: Load configuration from environment variables
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('SQLALCHEMY_DATABASE_URI', 'sqlite:///login-database.db')
+app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', secrets.token_hex(32))
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+# Security: Disable debug mode in production
+if os.getenv('FLASK_ENV') == 'production':
+    app.config['DEBUG'] = False
 
 db = SQLAlchemy(app)
 
@@ -32,16 +43,28 @@ def login():
     if request.method == 'GET':
         return render_template("login.html")
     elif request.method == 'POST':
-
         username = request.form.get('username')
         password = request.form.get('password')
 
-        if username == 'admin' and password == "admin":  
+        # TODO: Replace with proper database authentication and password hashing
+        # This is a temporary implementation for development only
+        demo_username = os.getenv('DEMO_USERNAME', 'admin')
+        demo_password = os.getenv('DEMO_PASSWORD', 'admin')
+        
+        if username == demo_username and password == demo_password:  
+            session['logged_in'] = True
+            session['username'] = username
             return redirect(url_for("dashboard"))
         else:
+            flash('Invalid credentials. Please try again.', 'error')
             return redirect(url_for('login'))
 
 
-
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', debug=True)
+    # Security: Only allow debug mode in development
+    debug_mode = os.getenv('FLASK_DEBUG', 'False').lower() == 'true'
+    # Security: Bind to localhost only in development, unless explicitly configured
+    host = os.getenv('FLASK_HOST', '127.0.0.1')
+    port = int(os.getenv('FLASK_PORT', '5000'))
+    
+    app.run(host=host, port=port, debug=debug_mode)

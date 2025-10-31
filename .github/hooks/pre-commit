@@ -1,0 +1,16 @@
+#!/bin/sh
+# Git pre-commit hook to check for security issues
+# To install: copy this to .git/hooks/pre-commit and make it executable
+
+echo "Running pre-commit security checks..."
+
+python security_check.py
+
+if [ $? -ne 0 ]; then
+    echo ""
+    echo "❌ Commit blocked due to security concerns"
+    echo "Fix the issues above or use 'git commit --no-verify' to bypass (NOT RECOMMENDED)"
+    exit 1
+fi
+
+exit 0
