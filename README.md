@@ -1,4 +1,22 @@
+<div align="center">
+
 # SmartSearch - Influencer Email Outreach ✨
+
+### AI-Powered Influencer Discovery and Outreach Platform
+
+[![Python Version](https://img.shields.io/badge/python-3.7%2B-blue.svg)](https://www.python.org/downloads/)
+[![Flask Version](https://img.shields.io/badge/flask-2.3%2B-green.svg)](https://flask.palletsprojects.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/N1KH1LT0X1N/SmartSearch-Influencer-Email-Outreach/graphs/commit-activity)
+
+[Demo Video](https://youtu.be/EGEmPvWGKpw) • [Report Bug](https://github.com/N1KH1LT0X1N/SmartSearch-Influencer-Email-Outreach/issues) • [Request Feature](https://github.com/N1KH1LT0X1N/SmartSearch-Influencer-Email-Outreach/issues)
+
+</div>
+
+---
+
+## 📖 About
 
 SmartReach AI is an AI-powered influencer outreach platform designed to simplify and automate the process of discovering, analyzing, and contacting influencers across multiple platforms. Built with a modern tech stack and real-world usability in mind, it is ideal for startups, marketers, and growth hackers.
 
